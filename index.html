@@ -75,7 +75,7 @@ let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,120
 const b1=document.getElementById('b1'),b2=document.getElementById('b2');
 const BT=[b1,b2,document.getElementById('b3')];BT.forEach((b,i)=>b.onclick=()=>{mode=i+1;BT.forEach(x=>x.classList.toggle('on',x===b));render()});
 // transfer requests -> Google Sheet (via Apps Script web app)
-const SHEET_URL='PASTE_APPS_SCRIPT_URL_HERE';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbz7azuwuB8NhbuZlVEIqvnJcDvT6mfeUEfoPk7BUTZGsTUE_92jDFpozVe8Zeo9Zcaw6g/exec';
 let SENT;try{SENT=new Set(JSON.parse(localStorage.getItem('sentMv')||'[]'))}catch(e){SENT=new Set()}
 const ov=document.getElementById('ov'),cat=document.getElementById('cat'),msg=document.getElementById('msg'),go=document.getElementById('go');let cur=null;
 m.addEventListener('click',e=>{const b=e.target.closest('.mv');if(!b)return;cur=S.g[+b.dataset.id];
