@@ -24,7 +24,7 @@ details summary::-webkit-details-marker{display:none}details summary .n{color:va
 details[open] summary{border-bottom:1px solid var(--line)}
 .ath{padding:8px 14px;border-bottom:1px solid var(--line);font-size:14px}.ath:last-child{border-bottom:0}
 .ath b{font-weight:600}.empty{text-align:center;color:var(--mute);padding:40px 0}
-.mv{margin-top:10px;padding:9px 14px;border:0;border-radius:8px;background:#ff7a1a;color:#fff;font-size:14px;font-weight:600;cursor:pointer}.mv:hover{background:#e8650a}.mv.sent{background:#2e9e4f}
+.mv{margin-top:10px;padding:9px 14px;border:0;border-radius:8px;background:#ff7a1a;color:#fff;font-size:14px;font-weight:600;cursor:pointer}.mv:hover{background:#e8650a}
 .ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px}.ov.show{display:flex}
 .dlg{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .dlg h2{margin:0 0 4px;font-size:18px}.dlg .who{color:var(--mute);font-size:13.5px;margin-bottom:12px}.dlg label{display:block;font-size:14px;margin-bottom:6px}
@@ -65,7 +65,7 @@ function render(){const ws=norm(q.value).trim().split(/\s+/).filter(Boolean);con
   L.slice(0,300).forEach(a=>{h+='<div class="card"><div class="nm">'+hl(a.r[0],ws)+'</div><div class="meta">'+meta(a.r).map(x=>hl(x,ws)).join(' · ')+'</div><ul class="cl">'+a.c.map(c=>'<li>'+hl(c,ws)+'</li>').join('')+'</ul></div>'})}
  else if(mode==3){const L=S.g.filter(g=>ok(g.s));cnt.textContent='Одиночек: '+L.length+' из '+S.g.length;
   h+='<p class="note">Спортсмен остался один в категории — ниже варианты перевода. Данные на '+esc(S.s)+'.</p>';
-  L.forEach(g=>{h+='<div class="card"><div class="nm">'+hl(g.n,ws)+'</div><div class="meta">'+[g.i,'тренер: '+g.tr].map(x=>hl(x,ws)).join(' · ')+'</div><div class="lbl">Сейчас один в категории</div><div class="cur">'+hl(g.c,ws)+(g.d?' · доянг '+esc(g.d):'')+'</div><div class="lbl">Можно перевести</div>'+(g.o.length?g.o.map((o,i)=>'<div class="opt">'+(g.o.length>1?(i+1)+') ':'')+hl(o.t,ws)+'<div class="f">'+esc(o.f)+' · там '+o.k+' чел.'+(o.w?': '+hl(o.w,ws):'')+'</div>'+(o.dec?'<div class="f"><b>Решение: '+esc(o.dec)+'</b></div>':'')+'</div>').join(''):'<div class="no">подходящих категорий нет</div>')+'<button class="mv'+(SENT.has(g.id)?' sent':'')+'" data-id="'+g.id+'">'+(SENT.has(g.id)?'✓ Запрос отправлен':'Запрос на перенос')+'</button></div>'})}
+  L.forEach(g=>{h+='<div class="card"><div class="nm">'+hl(g.n,ws)+'</div><div class="meta">'+[g.i,'тренер: '+g.tr].map(x=>hl(x,ws)).join(' · ')+'</div><div class="lbl">Сейчас один в категории</div><div class="cur">'+hl(g.c,ws)+(g.d?' · доянг '+esc(g.d):'')+'</div><div class="lbl">Можно перевести</div>'+(g.o.length?g.o.map((o,i)=>'<div class="opt">'+(g.o.length>1?(i+1)+') ':'')+hl(o.t,ws)+'<div class="f">'+esc(o.f)+' · там '+o.k+' чел.'+(o.w?': '+hl(o.w,ws):'')+'</div>'+(o.dec?'<div class="f"><b>Решение: '+esc(o.dec)+'</b></div>':'')+'</div>').join(''):'<div class="no">подходящих категорий нет</div>')+'<button class="mv" data-id="'+g.id+'">Запрос на перенос</button></div>'})}
  else{const L=D.c.filter(c=>ok(c.s));cnt.textContent='Найдено категорий: '+L.length+' из '+D.c.length;
   L.forEach(c=>{const rs=ws.length?c.r.filter(r=>ok(norm(r.join(' ')+' '+c.t))):c.r;
    h+='<details class="card"'+(ws.length&&L.length<=15?' open':'')+'><summary>'+hl(c.t,ws)+' <span class="n">('+c.r.length+')</span></summary>'+
@@ -76,7 +76,7 @@ const b1=document.getElementById('b1'),b2=document.getElementById('b2');
 const BT=[b1,b2,document.getElementById('b3')];BT.forEach((b,i)=>b.onclick=()=>{mode=i+1;BT.forEach(x=>x.classList.toggle('on',x===b));render()});
 // transfer requests -> Google Sheet (via Apps Script web app)
 const SHEET_URL='https://script.google.com/macros/s/AKfycbz7azuwuB8NhbuZlVEIqvnJcDvT6mfeUEfoPk7BUTZGsTUE_92jDFpozVe8Zeo9Zcaw6g/exec';
-let SENT;try{SENT=new Set(JSON.parse(localStorage.getItem('sentMv')||'[]'))}catch(e){SENT=new Set()}
+try{localStorage.removeItem('sentMv')}catch(e){}
 const ov=document.getElementById('ov'),cat=document.getElementById('cat'),msg=document.getElementById('msg'),go=document.getElementById('go');let cur=null;
 m.addEventListener('click',e=>{const b=e.target.closest('.mv');if(!b)return;cur=S.g[+b.dataset.id];
  document.getElementById('who').textContent=cur.n+' · тренер: '+cur.tr;cat.value='';msg.textContent='';go.disabled=false;ov.classList.add('show');cat.focus()});
@@ -86,7 +86,7 @@ document.getElementById('dlg').addEventListener('submit',async e=>{e.preventDefa
  go.disabled=true;msg.textContent='Отправляю…';
  const data={athlete:cur.n,info:cur.i,coach:cur.tr,current:cur.c+(cur.d?' · доянг '+cur.d:''),target:v};
  try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
-  SENT.add(cur.id);try{localStorage.setItem('sentMv',JSON.stringify([...SENT]))}catch(e){}msg.textContent='✓ Отправлено';setTimeout(()=>{close();render()},900)}
+  msg.textContent='✓ Отправлено';setTimeout(close,900)}
  catch(err){go.disabled=false;msg.textContent='Ошибка сети, попробуйте ещё раз.'}});
 render();
 </script></body></html>
