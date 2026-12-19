@@ -29,7 +29,9 @@ details[open] summary{border-bottom:1px solid var(--line)}
 .dlg{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .dlg h2{margin:0 0 4px;font-size:18px}.dlg .who{color:var(--mute);font-size:13.5px;margin-bottom:12px}.dlg label{display:block;font-size:14px;margin-bottom:6px}
 .dlg .row{display:flex;gap:8px;margin-top:14px}.dlg .row button{flex:1;padding:11px;border-radius:10px;font-size:15px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.dlg .row .go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}.dlg .row .go:disabled{opacity:.6;cursor:wait}.dlg .msg{font-size:13.5px;margin-top:10px;min-height:18px}
+.dlg .row .go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}.dlg .row .go:disabled{opacity:.6;cursor:wait}.dlg textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical;outline:none}.dlg textarea:focus{border-color:var(--acc)}
+.dlg .adm{display:block;width:100%;margin-top:8px;padding:9px 10px;border:1px dashed var(--acc);border-radius:10px;background:var(--accbg);color:var(--ink);font-size:13.5px;text-align:left;cursor:pointer}
+.dlg .msg{font-size:13.5px;margin-top:10px;min-height:18px}
 </style></head><body>
 <header><h1 id="h"></h1><div class="sub" id="s"></div>
 <input id="q" type="search" placeholder="Фамилия, тренер, клуб, категория…" autocomplete="off">
@@ -37,8 +39,9 @@ details[open] summary{border-bottom:1px solid var(--line)}
 <div class="cnt" id="cnt"></div></header>
 <main id="m"></main>
 <div class="ov" id="ov"><form class="dlg" id="dlg"><h2>Перенести в категорию:</h2><div class="who" id="who"></div>
-<label for="cat">Номер категории, куда нужно перенести спортсмена</label>
-<input id="cat" type="text" inputmode="numeric" autocomplete="off" required>
+<label for="cat">Название категории, куда нужно перенести спортсмена</label>
+<textarea id="cat" rows="3" autocomplete="off" required placeholder="Напишите название категории"></textarea>
+<button type="button" class="adm" id="adm">Даю право администратору осуществить перенос на своё усмотрение</button>
 <div class="msg" id="msg"></div>
 <div class="row"><button type="button" id="cx">Отмена</button><button type="submit" class="go" id="go">Отправить</button></div></form></div>
 <script>
@@ -80,6 +83,7 @@ try{localStorage.removeItem('sentMv')}catch(e){}
 const ov=document.getElementById('ov'),cat=document.getElementById('cat'),msg=document.getElementById('msg'),go=document.getElementById('go');let cur=null;
 m.addEventListener('click',e=>{const b=e.target.closest('.mv');if(!b)return;cur=S.g[+b.dataset.id];
  document.getElementById('who').textContent=cur.n+' · тренер: '+cur.tr;cat.value='';msg.textContent='';go.disabled=false;ov.classList.add('show');cat.focus()});
+document.getElementById('adm').onclick=()=>{cat.value='Даю право администратору осуществить перенос на своё усмотрение';cat.focus()};
 const close=()=>ov.classList.remove('show');document.getElementById('cx').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});
 document.getElementById('dlg').addEventListener('submit',async e=>{e.preventDefault();const v=cat.value.trim();if(!v)return;
  if(SHEET_URL.startsWith('PASTE')){msg.textContent='Отправка ещё не подключена (нет адреса таблицы).';return}

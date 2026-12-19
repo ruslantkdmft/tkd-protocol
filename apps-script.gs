@@ -1,7 +1,7 @@
 // Standalone Apps Script project (script.google.com) writing to the protocol sheet.
 // Then: Deploy -> New deployment -> Web app, "Execute as: Me", "Who has access: Anyone".
 const SHEET_NAME = 'Запросы на перенос';
-const HEADERS = ['Дата и время', 'Спортсмен', 'Данные', 'Тренер', 'Сейчас в категории', 'Перенести в категорию №'];
+const HEADERS = ['Дата и время', 'Спортсмен', 'Данные', 'Тренер', 'Сейчас в категории', 'Перенести в категорию'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
